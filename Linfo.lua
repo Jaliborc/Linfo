@@ -40,7 +40,7 @@ local function PrintItem(self)
 	local _, item = (self.GetItem or TooltipUtil.GetDisplayedItem)(self)
 	if item then
 		PrintLink(self, item)
-		PrintTexture(self, GetItemIcon(item))
+		PrintTexture(self, (C_Item and C_Item.GetItemIconByID or GetItemIcon)(item))
 	end
 end
 
